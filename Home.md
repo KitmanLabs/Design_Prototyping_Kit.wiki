@@ -1,7 +1,5 @@
 # Design Prototyping Kit Wiki
 
-Welcome to the **Athlete Management Design System** — a production-ready design system reference implementation for KitmanLabs.
-
 This wiki documents the architecture, design rules, component library, and development workflow for the Design Prototyping Kit.
 
 ---
