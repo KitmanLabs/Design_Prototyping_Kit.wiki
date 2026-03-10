@@ -1,219 +1,141 @@
 # Getting Started
 
-Get up and running with the Design Prototyping Kit in 5 minutes.
+## Step 1: Create Your Copy
+
+1. Go to the [Design Prototyping Kit repository](https://github.com/KitmanLabs/Design_Prototyping_Kit)
+2. Click the green **"Use this template"** button at the top
+3. Name it something like `my-product-prototype`
+4. Click **"Create repository from template"**
+
+You now have your own copy — you can experiment without affecting the original.
 
 ---
 
-## Prerequisites
+## Step 2: Clone to Your Machine
 
-- **Node.js** 16+ (check with `node --version`)
-- **npm** 8+ (check with `npm --version`)
-- **Git** for version control
-- A code editor (VS Code recommended, includes pre-built design system tasks)
+1. **Download [GitHub Desktop](https://desktop.github.com/)** — it's easier than the terminal
+2. In GitHub Desktop: **File → Clone Repository**
+3. Find your new repo and clone it
+4. Open the folder in VS Code
 
 ---
 
-## Installation
+## Step 3: Install Dependencies
 
-### 1. Use This Template
-
-This is a **template repository**. Create your own copy:
-
-1. Go to https://github.com/KitmanLabs/Design_Prototyping_Kit
-2. Click **"Use this template"** → **"Create a new repository""
-3. Name your repo and click **"Create repository from template""
-4. Clone your new repo locally:
-
-```bash
-git clone https://github.com/YOUR-USERNAME/YOUR-REPO-NAME.git
-cd YOUR-REPO-NAME
-```
-
-### 2. Install Dependencies
+Open the terminal in VS Code (`Ctrl` + `` ` ``) and run:
 
 ```bash
 npm install
 ```
 
-This installs:
-- **React 18** + Vite 7 for fast development
-- **Material-UI 5** + Emotion for components and styling
-- **Custom design system plugins** (ESLint & StyleLint)
-- **Storybook 9** for component documentation
-- **Testing tools** (Vitest, React Testing Library)
-
-### 3. Verify Installation
-
-```bash
-npm run validate-design-system
-```
-
-Should complete without errors. This checks:
-- ESLint rules pass
-- StyleLint rules pass
-- No hardcoded colors, invalid button variants, non-Outlined icons, or non-sentence-case text
+This installs all the code libraries the prototype needs.
 
 ---
 
-## Running the Dev Server
+## Step 4: Start the Prototype
 
 ```bash
 npm run dev
 ```
 
-Open **http://localhost:3001** in your browser. The page will reload as you edit files.
-
-**Note**: Vite watches `src/` for changes and hot-reloads automatically.
+Wait a few seconds, then open **http://localhost:3001** in your browser. You should see the athlete management dashboard.
 
 ---
 
-## Exploring Components with Storybook
+## Step 5: Install Claude Code Extension
+
+1. In VS Code, go to **Extensions** (left sidebar, icon with 4 squares)
+2. Search for **"Claude Code"**
+3. Click **Install** (by Anthropic)
+4. Reload VS Code
+
+Now you can ask Claude to help you build.
+
+---
+
+## Step 6 (Optional): Browse Available Components
+
+If you want to see what UI components are available before asking Claude to build:
 
 ```bash
 npm run storybook
 ```
 
-Opens **http://localhost:6006** with an interactive component browser showing:
-- All 63+ Storybook stories
-- Props documentation for each component
-- Live component previews
-- Code examples
-
-This is the **best way to explore** what components are available and how to use them.
+This opens an interactive component browser at **http://localhost:6006**. You can browse all the buttons, forms, tables, dialogs, etc. that are available to use. But this is optional — Claude knows what's available and will use the right components automatically.
 
 ---
 
-## Running Tests
+## Your First Build
 
-```bash
-npm run test
-```
+Ask Claude something like:
 
-Runs unit tests with Vitest. Tests are minimal and focused on smoke tests (does it render? does navigation work?).
+> "Add a new card on the dashboard that shows the current athlete's injury history"
 
----
+Or:
 
-## Validation & Linting
+> "Create a new page that shows all upcoming training sessions for this squad"
 
-### Check for Issues
-
-```bash
-npm run lint                # ESLint (JS/JSX)
-npm run lint:css            # StyleLint (CSS)
-npm run validate-design-system  # Full design system check
-```
-
-### Auto-Fix Issues
-
-```bash
-npm run lint:fix            # Auto-fix ESLint issues
-npm run lint:css:fix        # Auto-fix StyleLint issues
-```
-
-**Pre-commit hooks** automatically run `npm run validate-design-system` before every commit, so issues are caught early.
+Claude will:
+- Write the code automatically
+- Follow the design system rules
+- Ask you questions if it's unclear
+- Run the changes so you can see them instantly at localhost:3001
 
 ---
 
-## Building for Production
+## Important Note
 
-```bash
-npm run build
-```
-
-Outputs optimized, minified code to `dist/`. The build process:
-- Strips Flow types (custom `strip-flow.js` script)
-- Minifies JavaScript
-- Optimizes CSS
-- Generates source maps
-
-Preview the build locally with:
-```bash
-npm run preview
-```
-
----
-
-## Project Structure Overview
-
-```
-src/
-├── components/              # App-level UI (Button, Card, PlayerAvatar, etc.)
-├── playbook-components/     # Design system components (edit here)
-├── playbook-components-build/  # Auto-generated (never edit)
-├── pages/                   # Full-page views (Athletes, Calendar, Messaging, etc.)
-├── data/                    # Mock data, constants, form templates
-├── styles/                  # Design tokens, global styles
-├── utils/                   # Shared utilities
-└── main.jsx                 # App entry point
-```
-
-See [Project Structure](Project-Structure) for full architecture documentation.
-
----
-
-## Common First Tasks
-
-| Task | Command/Resource |
-|------|------------------|
-| **See what components exist** | `npm run storybook` → Browse stories |
-| **Understand design rules** | [Design Rules](Design-Rules) article |
-| **Create a new component** | [Creating Components](Creating-Components) guide |
-| **Create a new page** | [Creating Pages](Creating-Pages) guide |
-| **Debug a linting error** | [Validation & Linting](Validation-and-Linting) guide |
-| **Check design tokens (colors, spacing, etc.)** | [Design Tokens](Design-Tokens) reference |
+Never edit the `src/playbook-components-build/` folder — it's auto-generated. Claude knows this and won't touch it. If you need to change how components work, Claude will edit the source files instead.
 
 ---
 
 ## Next Steps
 
-1. **Explore the codebase** — Spend 10 minutes looking at `src/components/` and `src/playbook-components/`
-2. **Run Storybook** — Get a visual tour of available components
-3. **Read [Component Priority](Component-Priority)** — Understand which components to import
-4. **Review [Design Rules](Design-Rules)** — Know the constraints before writing code
-5. **Check out [Development Workflow](Development-Workflow)** — Daily commands and git workflow
+- [Browse the Design System](Design-System) to see what components are available
+- [Learn about the data](Understanding-the-Data) (where athlete names, games, etc. come from)
+- [Read about Claude Code workflow](Using-Claude-Code)
+- [GitHub tips for designers](#github-tips-for-designers)
+
+---
+
+## GitHub Tips for Designers
+
+### Branches (Save States)
+
+Each time you start a new prototype experiment, create a branch:
+
+1. In GitHub Desktop: **Current Branch → New Branch**
+2. Name it something descriptive: `feature/injury-history` or `experiment/new-dashboard`
+3. Make your changes
+4. When done, ask Claude: "commit these changes with message: Add injury history card"
+
+If something breaks, you can always go back to `main` (the original state).
+
+### Commits (Checkpoints)
+
+Think of commits like game checkpoints — a saved point you can return to. Claude Code can create them for you. Just ask: "commit these changes with message: [description]"
+
+### Pull Requests (Reviews)
+
+When your prototype is ready, use a PR to share it with others:
+
+1. In GitHub Desktop: **Current Branch → Create Pull Request**
+2. Describe what you changed
+3. Teammates can review and comment
 
 ---
 
 ## Troubleshooting
 
-### "Port 3001 is already in use"
-
-Kill the process or use a different port:
+**Port 3001 is already in use?**
 ```bash
 npm run dev -- --port 3002
 ```
 
-### "node_modules not found"
+**Something broke and you want to start over?**
 
-Reinstall dependencies:
-```bash
-rm -rf node_modules package-lock.json
-npm install
-```
+In GitHub Desktop, go back to `main` branch. All your experiment changes are still in your feature branch.
 
-### "npm run validate-design-system fails"
+**Can't find something in the code?**
 
-Common issues and fixes:
-- **Hardcoded color**: Use `var(--color-primary)` instead of `#3B4960`
-- **Button variant**: Use `variant="contained"` only, no `outlined` or `text`
-- **Icon type**: Use `DashboardOutlined`, not `Dashboard`
-- **Text casing**: Use "Add athlete", not "Add Athlete"
-
-See [Validation & Linting](Validation-and-Linting) for detailed fix instructions.
-
-### "Storybook won't start"
-
-```bash
-# Clear Storybook cache and rebuild
-rm -rf node_modules/.vite
-npm run storybook
-```
-
----
-
-## Need Help?
-
-- **Setup issues?** → See [Troubleshooting](Troubleshooting)
-- **Unsure what to do next?** → [Development Workflow](Development-Workflow)
-- **Want to create a component?** → [Creating Components](Creating-Components)
-- **Can't find a component?** → [Playbook Components](Playbook-Components)
+Ask Claude: "Search the codebase for [keyword]" — it's better at searching than you are.
