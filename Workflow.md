@@ -1,6 +1,6 @@
-# Development Workflow
+# Workflow
 
-Daily development commands, testing, validation, and git workflow.
+Daily commands, testing, validation, and git workflow.
 
 ---
 
