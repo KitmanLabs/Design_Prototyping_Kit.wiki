@@ -15,11 +15,18 @@ Get up and running with the Design Prototyping Kit in 5 minutes.
 
 ## Installation
 
-### 1. Clone the Repository
+### 1. Use This Template
+
+This is a **template repository**. Create your own copy:
+
+1. Go to https://github.com/KitmanLabs/Design_Prototyping_Kit
+2. Click **"Use this template"** → **"Create a new repository""
+3. Name your repo and click **"Create repository from template""
+4. Clone your new repo locally:
 
 ```bash
-git clone https://github.com/KitmanLabs/Design_Prototyping_Kit.git
-cd Design_Prototyping_Kit
+git clone https://github.com/YOUR-USERNAME/YOUR-REPO-NAME.git
+cd YOUR-REPO-NAME
 ```
 
 ### 2. Install Dependencies

@@ -122,7 +122,7 @@ All mock data, constants, fixtures, form templates → single source of truth in
 
 ## 🚀 For New Developers
 
-1. **[Getting Started](Getting-Started)** (5 min) — Clone, install, run
+1. **[Getting Started](Getting-Started)** (5 min) — Use template, install, run
 2. **[Development Workflow](Development-Workflow)** (10 min) — Learn commands, validation, git flow
 3. **[Component Priority](Component-Priority)** (5 min) — Understand what to import
 4. **[Playbook Components](Playbook-Components)** (browse) — See what's available
